@@ -106,10 +106,9 @@ conda install pydot --yes
 
 # clone the repos
 gh repo clone driftlesslabs/activitysim
-gh repo clone driftlesslabs/larch -- --recurse-submodules
+gh repo clone driftlesslabs/larch
 
 # install the repos
-uv pip install -e ./larch/subs/sharrow
 uv run ./larch/tools/rip_examples.py
 uv pip install -e ./larch
 uv pip install -e ./activitysim
@@ -138,5 +137,5 @@ fi
 
 if [ "$RUN_TESTS" = true ]; then
     echo "Running sharrow tests ..."
-    uv run python -m pytest larch/subs/sharrow/sharrow/tests
+    uv run python -m pytest --pyargs sharrow.tests
 fi

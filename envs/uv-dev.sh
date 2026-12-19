@@ -87,8 +87,6 @@ if [ -d ".git" ]; then
   NORMALIZED_REMOTE_URL=${REMOTE_URL%.git}
   if [ "$NORMALIZED_REMOTE_URL" = "https://github.com/driftlesslabs/larch" ]; then
     echo "The target directory is already a clone of the larch repository."
-    echo "Updating submodules ..."
-    git submodule update --init --recursive
   else
     echo "The target directory is a git repository with remote URL: $REMOTE_URL"
     echo "This is not the expected remote URL."
@@ -103,10 +101,10 @@ else
       LOCAL_REPO_PATH="file://$LOCAL_REPO_PATH"
     fi
     echo "Cloning the larch repository from $LOCAL_REPO_PATH ..."
-    git clone --recurse-submodules "$LOCAL_REPO_PATH" larch
+    git clone "$LOCAL_REPO_PATH" larch
   else
     echo "Cloning the larch repository from GitHub: driftlesslabs/larch ..."
-    gh repo clone driftlesslabs/larch -- --recurse-submodules
+    gh repo clone driftlesslabs/larch
   fi
   cd larch
 fi
@@ -115,10 +113,6 @@ fi
 # this will install larch in editable mode
 echo "Creating/syncing the UV python venv ..."
 uv sync --all-extras
-
-# install sharrow in editable mode in the UV virtual environment
-echo "Installing sharrow in editable mode ..."
-uv pip install -e ./subs/sharrow
 
 # rip examples to loadable modules
 echo "Ripping examples to loadable modules ..."
